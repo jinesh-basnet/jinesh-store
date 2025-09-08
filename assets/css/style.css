@@ -1,0 +1,270 @@
+:root {
+    /* Vibrant color palette */
+    --primary: #6C63FF;      /* Vibrant purple */
+    --secondary: #FF6B6B;    /* Coral red */
+    --accent: #4ECDC4;       /* Turquoise */
+    --dark: #2D3436;         /* Dark gray */
+    --light: #F9F9F9;        /* Off-white */
+    --success: #00B894;      /* Emerald */
+    --warning: #FDCB6E;      /* Yellow */
+    --danger: #FF7675;       /* Soft red */
+    --gradient-primary: linear-gradient(135deg, #6C63FF 0%, #4ECDC4 100%);
+    --gradient-secondary: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Header Styles */
+.navbar {
+    background: var(--gradient-primary);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--gradient-secondary);
+    padding: 100px 0;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('../images/music-pattern.png');
+    opacity: 0.1;
+}
+
+/* Track Cards */
+.track-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.track-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.track-card .cover-image {
+    position: relative;
+    overflow: hidden;
+    padding-top: 100%; /* 1:1 Aspect Ratio */
+}
+
+.track-card .cover-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.track-card:hover .cover-image img {
+    transform: scale(1.05);
+}
+
+.track-card .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--primary);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.track-card:hover .play-button {
+    opacity: 1;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Category Tags */
+.category-tag {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin: 5px;
+}
+
+/* Player Controls */
+.player-controls {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar {
+    background: var(--accent);
+    height: 5px;
+    border-radius: 5px;
+}
+
+/* Playlist Styles */
+.playlist-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.playlist-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Artist Profile */
+.artist-profile {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 50px 0;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.artist-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .track-card {
+        margin-bottom: 20px;
+    }
+    
+    .artist-profile {
+        text-align: center;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Chatbot widget */
+.kb-chat-btn {
+    position: fixed; left: 20px; top: 20px; z-index: 9999;
+    width: 68px; height: 68px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--gradient-primary); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+}
+.kb-chat-btn i { font-size: 22px; }
+.kb-chat-box {
+    position: fixed; left: 20px; top: 100px; width: 360px; max-width: calc(100% - 40px);
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column; overflow: hidden; z-index: 9999;
+}
+.kb-chat-box.hidden { display: none; }
+.kb-chat-header { display:flex; align-items:center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; font-weight:600; }
+.kb-chat-header .kb-close { border:0; background: transparent; font-size: 20px; cursor:pointer; }
+.kb-chat-body { padding: 10px; max-height: 360px; overflow-y: auto; background: #fff; }
+.kb-msg { margin: 6px 0; padding: 8px 10px; border-radius: 10px; font-size: 14px; line-height: 1.4; max-width: 85%; }
+.kb-bot { background: #eef2ff; color: #1e293b; }
+.kb-user { background: #dcfce7; color: #064e3b; margin-left: auto; }
+.kb-quick { display:flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-top: 1px solid #e5e7eb; background:#f9fafb; }
+.kb-quick-btn { border:1px solid #e5e7eb; background:#fff; border-radius: 9999px; padding: 6px 10px; font-size: 12px; cursor:pointer; }
+.kb-chat-input { display:flex; padding: 8px; border-top: 1px solid #e5e7eb; background:#fff; }
+.kb-chat-input input { flex:1; border:1px solid #e5e7eb; padding:8px 10px; border-radius: 8px; margin-right: 6px; }
+.kb-chat-input .kb-send { border:0; background: var(--primary); color:#fff; padding: 8px 12px; border-radius: 8px; cursor:pointer; } 
